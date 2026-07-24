@@ -1,0 +1,27 @@
+# Gmail AI Cleaner - .gitignore
+
+# Dependencies
+node_modules/
+
+# Build artifacts
+dist/
+build/
+
+# Environment / secrets
+.env
+*.local
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Chrome extension debug
+*.crx
+*.pem

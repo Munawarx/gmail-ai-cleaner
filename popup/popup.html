@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gmail AI Cleaner</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="header">
+    <h1>📨 Gmail AI Cleaner</h1>
+    <p class="subtitle">AI-assisted labeling &amp; archiving</p>
+  </div>
+
+  <!-- Auth Section -->
+  <div id="auth-section" class="section">
+    <button id="login-btn" class="btn btn-primary">Connect Gmail</button>
+    <p class="hint">Uses Google OAuth — your data never leaves Google + your LLM API.</p>
+  </div>
+
+  <!-- Main Section (hidden until logged in) -->
+  <div id="main-section" class="section hidden">
+    <!-- Status -->
+    <div class="status-card">
+      <div class="status-row">
+        <span class="status-label">Last Scan</span>
+        <span id="last-scan-time" class="status-value">Never</span>
+      </div>
+      <div class="status-row">
+        <span class="status-label">Emails Scanned</span>
+        <span id="scanned-count" class="status-value">0</span>
+      </div>
+      <div class="status-row">
+        <span class="status-label">Labeled</span>
+        <span id="labeled-count" class="status-value">0</span>
+      </div>
+      <div class="status-row">
+        <span class="status-label">Archived</span>
+        <span id="archived-count" class="status-value">0</span>
+      </div>
+    </div>
+
+    <!-- Scan Button -->
+    <button id="scan-btn" class="btn btn-primary btn-full">🔍 Scan Inbox</button>
+
+    <!-- Settings -->
+    <div class="settings-group">
+      <h2>⚙️ Settings</h2>
+
+      <!-- Mutating actions — ALL OFF by default (Hard Constraint #5) -->
+      <div class="setting-row">
+        <label class="toggle">
+          <input type="checkbox" id="auto-label" data-setting="autoLabelEnabled">
+          <span class="toggle-slider"></span>
+        </label>
+        <div>
+          <strong>Auto-Label</strong>
+          <p class="setting-desc">Apply AI category labels to emails</p>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <label class="toggle">
+          <input type="checkbox" id="auto-archive" data-setting="autoArchiveEnabled">
+          <span class="toggle-slider"></span>
+        </label>
+        <div>
+          <strong>Auto-Archive</strong>
+          <p class="setting-desc">Archive newsletters/promotions (remove from inbox)</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- LLM Config -->
+    <div class="settings-group">
+      <h2>🤖 AI Configuration</h2>
+      <label class="input-label">LLM API Key</label>
+      <input type="password" id="llm-key" class="input" placeholder="sk-..." data-setting="llmApiKey">
+      <p class="hint">Your key is stored locally and only sent to your configured LLM API.</p>
+
+      <label class="input-label">Model</label>
+      <input type="text" id="llm-model" class="input" value="gpt-4o-mini" data-setting="llmModel">
+    </div>
+
+    <!-- Logout -->
+    <button id="logout-btn" class="btn btn-secondary btn-full">Disconnect</button>
+  </div>
+
+  <!-- Results Toast -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
