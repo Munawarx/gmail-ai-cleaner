@@ -44,11 +44,15 @@
    * @returns {Object} with numeric counts and arrays/objects guaranteed
    */
   function sanitizeScanResults(results) {
+    const num = (v) => {
+      const n = Number(v);
+      return Number.isFinite(n) && n >= 0 ? n : 0;
+    };
     const r = results || {};
     return {
-      scanned: Number(r.scanned) || 0,
-      labeled: Number(r.labeled) || 0,
-      archived: Number(r.archived) || 0,
+      scanned: num(r.scanned),
+      labeled: num(r.labeled),
+      archived: num(r.archived),
       classified:
         r.classified && typeof r.classified === "object" ? r.classified : {},
       errors: Array.isArray(r.errors) ? r.errors : [],

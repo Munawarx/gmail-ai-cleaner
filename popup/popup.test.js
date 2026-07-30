@@ -105,6 +105,60 @@ test("coerceBool rejects falsy variants", () => {
   assert.strictEqual(H.coerceBool("false"), false);
 });
 
+// ─── Edge cases not covered above ───────────────────────────
+
+test("formatClassificationBreakdown handles a single category", () => {
+  assert.strictEqual(
+    H.formatClassificationBreakdown({ work: 1 }),
+    "work: 1"
+  );
+});
+
+test("formatClassificationBreakdown stringifies non-string numeric values", () => {
+  assert.strictEqual(
+    H.formatClassificationBreakdown({ a: 0, b: 12.5 }),
+    "a: 0, b: 12.5"
+  );
+});
+
+test("mergeSettings both-empty yields empty object", () => {
+  assert.deepStrictEqual(H.mergeSettings(undefined, undefined), {});
+});
+
+test("mergeSettings does not deep-merge nested objects", () => {
+  // shallow merge only — stored.category fully replaces defaults.category
+  const merged = H.mergeSettings(
+    { cat: { a: 1 } },
+    { cat: { b: 2 } }
+  );
+  assert.deepStrictEqual(merged.cat, { b: 2 });
+});
+
+test("sanitizeScanResults clamps negative counts to 0", () => {
+  const s = H.sanitizeScanResults({ scanned: -5, labeled: -1, archived: -3 });
+  assert.strictEqual(s.scanned, 0);
+  assert.strictEqual(s.labeled, 0);
+  assert.strictEqual(s.archived, 0);
+});
+
+test("sanitizeScanResults carries partial fields, defaults the rest", () => {
+  const s = H.sanitizeScanResults({ scanned: 7 });
+  assert.strictEqual(s.scanned, 7);
+  assert.strictEqual(s.labeled, 0);
+  assert.deepStrictEqual(s.classified, {});
+});
+
+test("coerceBool treats '0' and 'yes' as falsy (strict)", () => {
+  assert.strictEqual(H.coerceBool("0"), false);
+  assert.strictEqual(H.coerceBool("yes"), false);
+});
+
+test("coerceBool treats NaN/null/empty-string as falsy", () => {
+  assert.strictEqual(H.coerceBool(NaN), false);
+  assert.strictEqual(H.coerceBool(null), false);
+  assert.strictEqual(H.coerceBool(""), false);
+});
+
 console.log(
   `\n${passed} passed, ${failed} failed\n`
 );
