@@ -151,9 +151,9 @@ el.scanBtn.addEventListener("click", async () => {
       el.archivedCount.textContent = results.archived || 0;
       el.lastScanTime.textContent = new Date().toLocaleTimeString();
 
-      const breakdown = Object.entries(results.classified || {})
-        .map(([k, v]) => `${k}: ${v}`)
-        .join(", ");
+      const breakdown = PopupHelpers.formatClassificationBreakdown(
+        results.classified
+      );
       showToast(`✅ Scanned ${results.scanned} emails. ${breakdown}`, 5000);
     } else {
       showToast("❌ Scan failed");

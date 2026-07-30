@@ -77,7 +77,9 @@ You are responsible for reviewing the privacy policy of your chosen LLM provider
 
 ## Changes to This Policy
 
-If a code change alters what data leaves your machine or who it's sent to, this document will be updated and the change will be noted in the commit message.
+## Changes to This Policy
+
+If a code change alters what data leaves your machine or who it's sent to, this document will be updated and the change will be noted in the commit message. (Adding local-only unit tests or refactoring UI logic does not change data flow and does not require a policy update.)
 
 ## Contact
 
