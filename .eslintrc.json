@@ -1,0 +1,35 @@
+{
+  "env": {
+    "browser": true,
+    "es2022": true,
+    "jest": true,
+    "webextensions": true
+  },
+  "extends": "eslint:recommended",
+  "parserOptions": {
+    "ecmaVersion": 2022,
+    "sourceType": "script"
+  },
+  "globals": {
+    "chrome": "readonly",
+    "crypto": "readonly",
+    "btoa": "readonly",
+    "atob": "readonly",
+    "TextEncoder": "readonly",
+    "TextDecoder": "readonly",
+    "console": "readonly",
+    "setTimeout": "readonly",
+    "fetch": "readonly",
+    "Promise": "readonly"
+  },
+  "rules": {
+    "no-unused-vars": ["warn", { "argsIgnorePattern": "^_" }],
+    "no-console": "off",
+    "no-constant-condition": "off",
+    "no-prototype-builtins": "off",
+    "prefer-const": "warn",
+    "no-var": "error",
+    "eqeqeq": ["warn", "smart"]
+  },
+  "ignorePatterns": ["node_modules/", "jest.config.js"]
+}

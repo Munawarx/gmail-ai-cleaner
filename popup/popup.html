@@ -8,7 +8,12 @@
 </head>
 <body>
   <div class="header">
-    <h1>📨 Gmail AI Cleaner</h1>
+    <div class="header-row">
+      <h1>📨 Gmail AI Cleaner</h1>
+      <button id="theme-toggle" class="theme-btn" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <span id="theme-icon">🌙</span>
+      </button>
+    </div>
     <p class="subtitle">AI-assisted labeling &amp; archiving</p>
   </div>
 
@@ -20,6 +25,7 @@
 
   <!-- Main Section (hidden until logged in) -->
   <div id="main-section" class="section hidden">
+
     <!-- Status -->
     <div class="status-card">
       <div class="status-row">
@@ -38,10 +44,34 @@
         <span class="status-label">Archived</span>
         <span id="archived-count" class="status-value">0</span>
       </div>
+      <div class="status-row">
+        <span class="status-label">Skipped (already done)</span>
+        <span id="skipped-count" class="status-value">0</span>
+      </div>
+    </div>
+
+    <!-- Scan Progress (hidden by default) -->
+    <div id="progress-section" class="progress-section hidden">
+      <div class="progress-bar-container">
+        <div id="progress-bar" class="progress-bar" style="width: 0%"></div>
+      </div>
+      <span id="progress-text" class="progress-text">Scanning 0/0...</span>
     </div>
 
     <!-- Scan Button -->
     <button id="scan-btn" class="btn btn-primary btn-full">🔍 Scan Inbox</button>
+
+    <!-- Undo Button (hidden until a scan completes with actions) -->
+    <button id="undo-btn" class="btn btn-secondary btn-full hidden">↩️ Undo Last Scan</button>
+
+    <!-- Scan Errors (persistent, not a toast) -->
+    <div id="error-section" class="error-section hidden">
+      <div class="error-header">
+        <strong>⚠️ Errors</strong>
+        <button id="dismiss-errors" class="dismiss-btn" aria-label="Dismiss errors">✕</button>
+      </div>
+      <ul id="error-list" class="error-list"></ul>
+    </div>
 
     <!-- Settings -->
     <div class="settings-group">
@@ -50,7 +80,7 @@
       <!-- Mutating actions — ALL OFF by default (Hard Constraint #5) -->
       <div class="setting-row">
         <label class="toggle">
-          <input type="checkbox" id="auto-label" data-setting="autoLabelEnabled">
+          <input type="checkbox" id="auto-label" data-setting="autoLabelEnabled" aria-label="Auto-Label toggle">
           <span class="toggle-slider"></span>
         </label>
         <div>
@@ -61,7 +91,7 @@
 
       <div class="setting-row">
         <label class="toggle">
-          <input type="checkbox" id="auto-archive" data-setting="autoArchiveEnabled">
+          <input type="checkbox" id="auto-archive" data-setting="autoArchiveEnabled" aria-label="Auto-Archive toggle">
           <span class="toggle-slider"></span>
         </label>
         <div>
@@ -71,15 +101,42 @@
       </div>
     </div>
 
+    <!-- Confidence Thresholds -->
+    <div class="settings-group">
+      <h2>🎯 Confidence Thresholds</h2>
+      <label class="input-label">Label Threshold: <span id="label-thresh-val">0.7</span></label>
+      <input type="range" id="label-thresh" min="0" max="1" step="0.05" value="0.7" aria-label="Label confidence threshold">
+
+      <label class="input-label">Archive Threshold: <span id="archive-thresh-val">0.8</span></label>
+      <input type="range" id="archive-thresh" min="0" max="1" step="0.05" value="0.8" aria-label="Archive confidence threshold">
+    </div>
+
     <!-- LLM Config -->
     <div class="settings-group">
       <h2>🤖 AI Configuration</h2>
       <label class="input-label">LLM API Key</label>
-      <input type="password" id="llm-key" class="input" placeholder="sk-..." data-setting="llmApiKey">
-      <p class="hint">Your key is stored locally and only sent to your configured LLM API.</p>
+      <input type="password" id="llm-key" class="input" placeholder="sk-..." data-setting="llmApiKey" aria-label="LLM API Key">
+      <p class="hint">Your key is stored locally (encrypted) and only sent to your configured LLM API.</p>
 
       <label class="input-label">Model</label>
-      <input type="text" id="llm-model" class="input" value="gpt-4o-mini" data-setting="llmModel">
+      <input type="text" id="llm-model" class="input" value="gpt-4o-mini" data-setting="llmModel" aria-label="LLM Model name">
+
+      <div class="status-row token-budget-row">
+        <span class="status-label">Tokens Used</span>
+        <span id="tokens-used" class="status-value">0</span>
+      </div>
+      <div class="status-row token-budget-row">
+        <span class="status-label">Est. Cost</span>
+        <span id="est-cost" class="status-value">$0.00</span>
+      </div>
+    </div>
+
+    <!-- Scan History -->
+    <div class="settings-group">
+      <h2>📜 Recent Scans</h2>
+      <div id="scan-history" class="scan-history">
+        <p class="hint">No scans yet.</p>
+      </div>
     </div>
 
     <!-- Logout -->
@@ -87,7 +144,18 @@
   </div>
 
   <!-- Results Toast -->
-  <div id="toast" class="toast hidden"></div>
+  <div id="toast" class="toast hidden" role="alert" aria-live="polite"></div>
+
+  <!-- Confirmation Modal -->
+  <div id="confirm-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <p id="confirm-text" class="confirm-text"></p>
+      <div class="modal-buttons">
+        <button id="confirm-cancel" class="btn btn-secondary">Cancel</button>
+        <button id="confirm-ok" class="btn btn-primary">Confirm</button>
+      </div>
+    </div>
+  </div>
 
   <script src="popup.js"></script>
 </body>
