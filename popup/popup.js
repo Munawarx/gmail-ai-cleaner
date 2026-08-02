@@ -6,6 +6,8 @@
  * The popup only sends messages to the background worker.
  */
 
+/* global PopupHelpers */
+
 // ═══════════════════════════════════════════════════════════
 //  DOM REFERENCES
 // ═══════════════════════════════════════════════════════════
