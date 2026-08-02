@@ -1,0 +1,77 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: ESLint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run ESLint
+        run: npx eslint background.js popup/popup.js --max-warnings 0
+
+  test:
+    name: Jest Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run tests with coverage
+        run: npm run test:coverage
+
+  manifest-validate:
+    name: Manifest Validation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate manifest.json
+        run: |
+          if ! jq empty manifest.json 2>/dev/null; then
+            echo "❌ manifest.json is not valid JSON"
+            exit 1
+          fi
+          echo "✅ manifest.json is valid JSON"
+
+          MANIFEST_VERSION=$(jq -r '.manifest_version' manifest.json)
+          if [ "$MANIFEST_VERSION" != "3" ]; then
+            echo "❌ manifest_version must be 3, got $MANIFEST_VERSION"
+            exit 1
+          fi
+          echo "✅ Manifest V3 confirmed"
+
+          SERVICE_WORKER=$(jq -r '.background.service_worker' manifest.json)
+          if [ -z "$SERVICE_WORKER" ] || [ "$SERVICE_WORKER" = "null" ]; then
+            echo "❌ background.service_worker is missing"
+            exit 1
+          fi
+          echo "✅ Service worker configured: $SERVICE_WORKER"
+
+          echo "🎉 All manifest checks passed!"

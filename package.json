@@ -1,0 +1,38 @@
+{
+  "name": "gmail-ai-cleaner",
+  "version": "1.1.0",
+  "description": "AI-assisted email labeling and archiving Chrome extension",
+  "main": "background.js",
+  "scripts": {
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "lint": "eslint background.js popup/popup.js",
+    "lint:fix": "eslint --fix background.js popup/popup.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Munawarx/gmail-ai-cleaner.git"
+  },
+  "keywords": [
+    "gmail",
+    "ai",
+    "email-management",
+    "chrome-extension",
+    "llm",
+    "openai",
+    "inbox-zero"
+  ],
+  "author": "Munawar (github.com/Munawarx)",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/Munawarx/gmail-ai-cleaner/issues"
+  },
+  "homepage": "https://github.com/Munawarx/gmail-ai-cleaner#readme",
+  "devDependencies": {
+    "@types/jest": "^29.5.12",
+    "eslint": "^8.57.0",
+    "jest": "^29.7.0",
+    "jest-environment-jsdom": "^29.7.0"
+  }
+}

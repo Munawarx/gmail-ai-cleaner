@@ -1,26 +1,22 @@
 {
   "manifest_version": 3,
   "name": "Gmail AI Cleaner",
-  "version": "0.1.0",
-  "description": "AI-assisted email labeling and archiving. Everything is reversible, off by default, and your data only touches Google and your own LLM API.",
+  "version": "1.1.0",
+  "description": "AI-assisted email labeling and archiving. Your data stays between Google and your own LLM API — no third-party servers.",
   "permissions": [
     "identity",
     "storage"
   ],
   "host_permissions": [
     "https://www.googleapis.com/*",
-    "https://api.openai.com/*"
+    "https://accounts.google.com/*"
   ],
   "background": {
     "service_worker": "background.js"
   },
   "action": {
     "default_popup": "popup/popup.html",
-    "default_icon": {
-      "16": "icons/icon16.png",
-      "48": "icons/icon48.png",
-      "128": "icons/icon128.png"
-    }
+    "default_title": "Gmail AI Cleaner"
   },
   "icons": {
     "16": "icons/icon16.png",
@@ -35,5 +31,8 @@
       "https://www.googleapis.com/auth/gmail.modify"
     ]
   },
-  "key": "YOUR_EXTENSION_KEY"
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; base-uri 'self'; form-action 'self'"
+  },
+  "minimum_chrome_version": "110"
 }
