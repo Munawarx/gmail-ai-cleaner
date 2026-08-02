@@ -61,6 +61,16 @@ The extension supports any OpenAI-compatible API:
 
 Enter your API key in the popup settings. The key is stored in `chrome.storage.local` and only sent to the endpoint you configure.
 
+## Running the Tests
+
+The popup logic lives in pure, browser-free helpers (`popup/popupHelpers.js`) so it can be unit-tested in Node without a browser:
+
+```bash
+node popup/popup.test.js
+```
+
+All tests must pass before opening a PR. No framework or build step is required.
+
 ## Roadmap
 
 - [x] Core: Gmail OAuth + message listing
@@ -70,6 +80,7 @@ Enter your API key in the popup settings. The key is stored in `chrome.storage.l
 - [x] Core: Popup UI with settings
 - [x] Core: Auto-label toggle (OFF by default)
 - [x] Core: Auto-archive toggle (OFF by default)
+- [x] Test: Dependency-free popup unit tests (popup.popupHelpers + popup.test.js)
 - [ ] Feature: Scan scheduling (periodic auto-scan)
 - [ ] Feature: Custom category labels
 - [ ] Feature: Classification history log

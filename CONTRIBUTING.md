@@ -86,14 +86,18 @@ docs: update PRIVACY.md to reflect LLM endpoint configurability
 
 ## Testing
 
-Currently the extension is tested manually:
+The popup's pure logic is extracted into `popup/popupHelpers.js` (no DOM, no `chrome.*`, no `fetch`) and covered by dependency-free Node tests:
+
+```bash
+node popup/popup.test.js
+```
+
+All tests must pass before submitting a PR. Currently the extension is also tested manually:
 1. Load unpacked in Chrome
 2. Connect Gmail
 3. Run a scan
 4. Verify labels appear
 5. Verify archive works (and is reversible)
-
-Automated tests are on the roadmap.
 
 ## License
 

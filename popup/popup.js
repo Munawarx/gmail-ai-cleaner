@@ -388,25 +388,9 @@ el.scanBtn.addEventListener("click", async () => {
       el.skippedCount.textContent = results.skipped || 0;
       el.lastScanTime.textContent = new Date().toLocaleTimeString();
 
-      // Show undo button if actions were taken
-      if (results.actions && results.actions.length > 0) {
-        el.undoBtn.classList.remove("hidden");
-      }
-
-      // Show errors persistently
-      if (results.errors && results.errors.length > 0) {
-        showErrors(results.errors);
-      }
-
-      // Update token budget display
-      if (results.tokenUsage) {
-        el.tokensUsed.textContent = results.tokenUsage.used.toLocaleString();
-        el.estCost.textContent = "$" + results.tokenUsage.estimatedCost.toFixed(4);
-      }
-
-      const breakdown = Object.entries(results.classified || {})
-        .map(([k, v]) => `${k}: ${v}`)
-        .join(", ");
+      const breakdown = PopupHelpers.formatClassificationBreakdown(
+        results.classified
+      );
       showToast(`✅ Scanned ${results.scanned} emails. ${breakdown}`, 5000);
 
       // Refresh scan history
